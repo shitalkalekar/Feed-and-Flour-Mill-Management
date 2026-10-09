@@ -1,5 +1,5 @@
 "use client";
-
+import { useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,45 +19,113 @@ const NAV_ITEMS = [
 
 export function OwnerSidebar({ millName, lang = "en" }: { millName?: string; lang?: "mr" | "en" }) {
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+
+  // Close drawer on route change or escape
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, []);
+
+  // Prevent body scroll when drawer is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
 
   function isActive(item: (typeof NAV_ITEMS)[number]): boolean {
     if (item.href === "/owner") return pathname === "/owner";
     return pathname === item.href || pathname.startsWith(`${item.href}/`);
   }
 
-  return (
+  const SidebarContent = () => (
     <>
-      <aside className="no-print hidden w-64 shrink-0 flex-col border-r border-[#f4e6e9] bg-white shadow-[2px_0_16px_rgba(157,23,77,0.03)] md:flex dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-none">
-        <Brand millName={millName} />
-        <nav className="flex-1 space-y-1.5 overflow-y-auto px-3.5 py-4">
-          {NAV_ITEMS.map((item) => (
-            <SidebarLink key={item.href} item={item} active={isActive(item)} lang={lang} />
-          ))}
-        </nav>
-        <div className="flex flex-col gap-2.5 border-t border-[#faedf0] p-3.5 dark:border-zinc-800">
-          <div className="flex justify-center">
-            <LanguageToggle initialLang={lang} />
-          </div>
-          <LogoutButton lang={lang} />
-        </div>
-      </aside>
-
-      {/* Mobile: top brand bar + horizontal nav */}
-      <header className="no-print sticky top-0 z-40 flex items-center justify-between border-b border-[#f4e6e9] bg-white/95 px-4 py-3 backdrop-blur-md md:hidden dark:border-zinc-800 dark:bg-zinc-900/95">
-        <Brand compact millName={millName} />
-        <LogoutButton lang={lang} />
-      </header>
-      <nav className="no-print flex gap-2 overflow-x-auto border-b border-[#f4e6e9] bg-[#faf5f7] px-4 py-2.5 md:hidden dark:border-zinc-800 dark:bg-zinc-950">
+      <Brand millName={millName} />
+      <nav className="flex-1 space-y-1.5 overflow-y-auto px-3.5 py-4">
         {NAV_ITEMS.map((item) => (
-          <MobileChip key={item.href} item={item} active={isActive(item)} lang={lang} />
+          <SidebarLink key={item.href} item={item} active={isActive(item)} lang={lang} />
         ))}
       </nav>
+      <div className="flex flex-col gap-2.5 border-t border-[#faedf0] p-3.5 dark:border-zinc-800">
+        <div className="flex justify-center">
+          <LanguageToggle initialLang={lang} />
+        </div>
+        <LogoutButton lang={lang} />
+      </div>
+    </>
+  );
+
+  return (
+    <>
+      {/* Desktop Sidebar (>= 1024px) */}
+      <aside className="no-print hidden w-64 shrink-0 flex-col border-r border-[#f4e6e9] bg-white shadow-[2px_0_16px_rgba(157,23,77,0.03)] lg:flex dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-none">
+        <SidebarContent />
+      </aside>
+
+      {/* Mobile/Tablet Header (< 1024px) */}
+      <header className="no-print sticky top-0 z-40 flex items-center justify-between border-b border-[#f4e6e9] bg-white/95 px-4 py-3 backdrop-blur-md lg:hidden dark:border-zinc-800 dark:bg-zinc-900/95">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={isOpen}
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+          >
+            <IconMenu className="h-6 w-6" />
+          </button>
+          <Brand compact millName={millName} />
+        </div>
+        <div className="flex items-center gap-2">
+          <LanguageToggle initialLang={lang} />
+          <LogoutButton lang={lang} />
+        </div>
+      </header>
+
+      {/* Mobile/Tablet Drawer (< 1024px) */}
+      {isOpen && (
+        <div className="no-print fixed inset-0 z-50 lg:hidden">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-zinc-900/40 backdrop-blur-sm transition-opacity"
+            onClick={() => setIsOpen(false)}
+          />
+          {/* Drawer */}
+          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[80vw] flex-col bg-white shadow-xl transition-transform dark:bg-zinc-900">
+            <div className="absolute right-4 top-4">
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close menu"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 text-zinc-500 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700"
+              >
+                <IconClose className="h-5 w-5" />
+              </button>
+            </div>
+            <SidebarContent />
+          </aside>
+        </div>
+      )}
     </>
   );
 }
 
 function Brand({
   compact = false,
+  millName,
 }: {
   compact?: boolean;
   millName?: string;
@@ -71,9 +139,11 @@ function Brand({
         <p className="text-[13px] sm:text-sm font-extrabold leading-tight text-[#9d174d] dark:text-zinc-100">
           Feed and Flour Management
         </p>
-        <p className="mt-0.5 truncate text-[10px] font-bold uppercase tracking-wider text-rose-800/70 dark:text-zinc-400">
-          ENTERPRISE MILL OS
-        </p>
+        {!compact && (
+          <p className="mt-0.5 truncate text-[10px] font-bold uppercase tracking-wider text-rose-800/70 dark:text-zinc-400">
+            ENTERPRISE MILL OS
+          </p>
+        )}
       </div>
     </div>
   );
@@ -93,40 +163,13 @@ function SidebarLink({
   return (
     <Link
       href={item.href}
-      className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
-        active
+      className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${active
           ? "border border-rose-200/90 bg-gradient-to-r from-rose-100/90 to-pink-50 text-rose-800 shadow-xs dark:border-zinc-700 dark:bg-zinc-100 dark:text-zinc-900"
           : "text-[#684a53] hover:bg-rose-50/70 hover:text-rose-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-      }`}
+        }`}
     >
       <Icon className={`h-5 w-5 shrink-0 transition-transform ${active ? "text-rose-700 dark:text-zinc-900" : "text-[#936b76] dark:text-zinc-400"}`} />
       <span className="truncate">{label}</span>
-    </Link>
-  );
-}
-
-function MobileChip({
-  item,
-  active,
-  lang,
-}: {
-  item: (typeof NAV_ITEMS)[number];
-  active: boolean;
-  lang: "mr" | "en";
-}) {
-  const Icon = item.Icon;
-  const label = lang === "mr" ? item.mr : item.en;
-  return (
-    <Link
-      href={item.href}
-      className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
-        active
-          ? "border-rose-300 bg-gradient-to-r from-rose-100 to-pink-50 text-rose-800 shadow-xs dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
-          : "border-rose-200/80 bg-white text-[#684a53] hover:bg-rose-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
-      }`}
-    >
-      <Icon className="h-3.5 w-3.5" />
-      {label}
     </Link>
   );
 }
@@ -148,6 +191,22 @@ function Icon({ children, className }: { children: ReactNode; className?: string
     >
       {children}
     </svg>
+  );
+}
+
+function IconMenu({ className }: { className?: string }) {
+  return (
+    <Icon className={className}>
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </Icon>
+  );
+}
+
+function IconClose({ className }: { className?: string }) {
+  return (
+    <Icon className={className}>
+      <path d="M18 6L6 18M6 6l12 12" />
+    </Icon>
   );
 }
 

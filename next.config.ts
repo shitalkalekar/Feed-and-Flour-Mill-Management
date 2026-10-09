@@ -26,7 +26,7 @@ const nextConfig: NextConfig = {
                 // per-request nonce, which costs all static rendering.
                 "script-src 'self' 'unsafe-inline'",
                 "style-src 'self' 'unsafe-inline'",
-                "img-src 'self' data:",
+                "img-src 'self' data: https://res.cloudinary.com",
                 "font-src 'self' data:",
                 "connect-src 'self'",
                 // Without this, the manifest falls back to default-src. Harmless

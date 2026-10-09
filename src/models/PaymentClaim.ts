@@ -8,6 +8,9 @@ export interface PaymentClaim {
   orderNumber?: number | null;
   amount: number;
   upiTxnId: string;
+  paymentDate?: Date | null;
+  receiptHash?: string | null;
+  receiptPublicId?: string | null;
   receiptImage?: string | null;
   notes?: string;
   status: PaymentClaimStatus;
@@ -25,6 +28,9 @@ const PaymentClaimSchema = new Schema<PaymentClaim>(
     orderNumber: { type: Number, default: null },
     amount: { type: Number, required: true, min: 0.01 },
     upiTxnId: { type: String, required: true, trim: true },
+    paymentDate: { type: Date, default: null },
+    receiptHash: { type: String, default: null },
+  receiptPublicId: { type: String, default: null },
     receiptImage: { type: String, default: null },
     notes: { type: String, trim: true, default: "" },
     status: {

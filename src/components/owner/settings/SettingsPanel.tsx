@@ -901,7 +901,7 @@ export function SettingsPanel({
       )}
 
       {/* Action Bar */}
-      <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
+      <div className="flex flex-wrap items-center justify-end gap-3 pb-6 pt-2">
         {invalid && (
           <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">
             कृपया मिलचे नाव आणि वैध दर तपासा / Fix the mill name or rate values first
@@ -914,7 +914,7 @@ export function SettingsPanel({
           }}
           disabled={saving || !dirty || invalid}
           title={!dirty ? "No unsaved changes" : undefined}
-          className="stitch-btn-primary text-sm"
+          className="inline-flex h-11 w-full min-w-fit items-center justify-center whitespace-nowrap rounded-xl bg-rose-600 px-7 py-3 text-sm font-semibold text-white shadow-md transition-all hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto dark:bg-rose-600 dark:hover:bg-rose-500"
         >
           {saving ? "सेव्ह होत आहे... / Saving..." : "सेटिंग्स सेव्ह करा / Save Settings"}
         </button>

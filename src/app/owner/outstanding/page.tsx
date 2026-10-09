@@ -30,10 +30,10 @@ export default async function OutstandingPage() {
             )}
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <Link
             href="/owner/payments"
-            className="stitch-btn-secondary text-sm"
+            className="inline-flex w-auto select-none items-center justify-center whitespace-nowrap rounded-xl border border-rose-200 bg-transparent px-4 py-2 text-sm font-medium text-rose-700 transition-all hover:border-rose-300 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 dark:border-zinc-700 dark:text-rose-400 dark:hover:bg-zinc-800"
           >
             {formatLang({ mr: "सर्व नोंदी पहा", en: "All Payments Ledger" }, lang)}
           </Link>

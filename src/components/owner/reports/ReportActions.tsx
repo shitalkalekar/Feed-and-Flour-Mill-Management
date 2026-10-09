@@ -13,18 +13,22 @@ const LINKS = [
 /** CSV download links (one per report section) + print-to-PDF for the page. */
 export function ReportActions({ query, lang }: { query: string; lang: Lang }) {
   return (
-    <div className="no-print flex flex-wrap items-center gap-2">
+    <div className="no-print flex flex-wrap items-center gap-3">
       {LINKS.map((l) => (
         <a
           key={l.section}
           href={`/api/owner/reports/export?${query}&section=${l.section}`}
           download
-          className="stitch-btn-secondary text-xs sm:text-sm"
+          className="inline-flex h-10 w-auto items-center gap-2 whitespace-nowrap rounded-xl border border-rose-200 bg-white px-[18px] py-2 text-sm font-medium text-rose-900 transition-all hover:border-rose-300 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
         >
-          ⬇ {lang === "mr" ? l.mr : l.en} CSV
+          <span>⬇</span>
+          <span>{lang === "mr" ? l.mr : l.en} CSV</span>
         </a>
       ))}
-      <PrintButton label={lang === "mr" ? "🖨 प्रिंट / PDF" : "🖨 Print / PDF"} />
+      <PrintButton
+        label={lang === "mr" ? "🖨 प्रिंट / PDF" : "🖨 Print / PDF"}
+        className="inline-flex h-10 w-auto items-center gap-2 whitespace-nowrap rounded-xl border border-rose-200 bg-white px-4.5 py-2 text-sm font-medium text-rose-900 transition-all hover:border-rose-300 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+      />
     </div>
   );
 }

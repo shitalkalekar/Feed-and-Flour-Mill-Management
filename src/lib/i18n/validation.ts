@@ -245,9 +245,16 @@ export const totpCodeSchema = z.object({
 export const createPaymentClaimSchema = z.object({
   orderId: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid order ID").optional().nullable(),
   amount: z.number().finite().positive().max(1000000),
-  upiTxnId: z.string().trim().min(4, "Transaction ID / UTR is required").max(64),
-  receiptImage: z.string().max(2_500_000, "Receipt image is too large (max 2 MB)").optional().nullable(),
-  notes: z.string().trim().max(200).optional(),
+  upiTxnId: z.string().trim().regex(/^\d{12}$/, "Transaction ID must be exactly 12 digits"),
+  paymentDate: z.string().datetime({ offset: true }).optional(),
+  receiptImage: z.preprocess(
+    (val) => val === "" || val === null ? undefined : val,
+    z.string().min(1, "Receipt image is required").max(7_000_000, "Receipt image is too large (max 5 MB)").optional()
+  ),
+  notes: z.preprocess(
+    (val) => val === "" || val === null ? undefined : val,
+    z.string().trim().max(200).optional()
+  ),
 });
 
 export const rejectPaymentClaimSchema = z.object({

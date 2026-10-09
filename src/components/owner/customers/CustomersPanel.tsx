@@ -69,9 +69,10 @@ export function CustomersPanel({
         <button
           type="button"
           onClick={openCreate}
-          className="stitch-btn-primary text-sm"
+          className="stitch-btn-primary inline-flex w-auto items-center gap-2 whitespace-nowrap px-5 py-2.5 text-sm font-semibold transition-all hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900"
         >
-          {lang === "mr" ? "+ नवीन ग्राहक खाते" : "+ Add New Customer"}
+          <span className="text-lg leading-none">+</span>
+          <span>{lang === "mr" ? "नवीन ग्राहक खाते" : "Add New Customer"}</span>
         </button>
       </div>
 

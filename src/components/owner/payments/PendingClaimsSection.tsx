@@ -182,14 +182,21 @@ export function PendingClaimsSection({
                 </div>
 
                 {c.receiptImage && (
-                  <button
-                    type="button"
-                    onClick={() => setPreviewImage(c.receiptImage || null)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-800 shadow-xs hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300"
-                  >
-                    <span>📸</span>
-                    <span>{lang === "mr" ? "पावती स्क्रीनशॉट पहा" : "View Receipt"}</span>
-                  </button>
+                  c.receiptImage.startsWith("/api/receipts") ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-1.5 text-xs font-bold text-zinc-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400">
+                      <span>📸</span>
+                      <span>{lang === "mr" ? "पावती अनुपलब्ध" : "Receipt unavailable"}</span>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setPreviewImage(c.receiptImage || null)}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-800 shadow-xs hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300"
+                    >
+                      <span>📸</span>
+                      <span>{lang === "mr" ? "पावती स्क्रीनशॉट पहा" : "View Receipt"}</span>
+                    </button>
+                  )
                 )}
               </div>
 

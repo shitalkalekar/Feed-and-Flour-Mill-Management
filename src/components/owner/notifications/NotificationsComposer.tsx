@@ -206,7 +206,7 @@ export function NotificationsComposer({
           type="button"
           onClick={() => void send()}
           disabled={!canSend}
-          className="stitch-btn-primary text-sm"
+          className="mt-5 inline-flex w-full select-none items-center justify-center whitespace-nowrap rounded-full bg-rose-600 px-7 py-3 text-[15px] font-semibold leading-normal text-white transition-all hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto dark:bg-rose-600 dark:hover:bg-rose-500"
         >
           {busy
             ? "पाठवत आहे… / Sending…"
